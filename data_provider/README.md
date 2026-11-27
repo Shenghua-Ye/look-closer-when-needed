@@ -34,6 +34,6 @@ Run all of it with `bash scripts/data_prepare.sh` (or `bash scripts/run.sh prepa
 - `obs_group` (SugarCrepe): an edit signature of the two captions that does not change when they are swapped —
   `reorder`, `add_remove`, `replace`, `other`.
 - `qtype` (TextVQA): the first matching rule — `reading`, `counting`, `existence`, `attribute`, `relation`, else
-  `other` (Appendix D of the report lists the keywords).
+  `other` (Appendix C of the report lists the keywords).
 
 Dataset registry: `data_provider/__init__.py`.

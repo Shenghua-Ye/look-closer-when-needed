@@ -1,6 +1,8 @@
 # Look Closer When Needed: Risk-Controlled Visual Budgets for Vision-Language Models
 
-Code, data preparation and results for the CS707 final report.
+Code, data preparation and results for the paper
+**[Look Closer When Needed: Risk-Controlled Visual Budgets for Vision-Language Models](Look_Closer_When_Needed.pdf)**
+(our CS707 final report; the PDF is in this repository).
 
 A frozen LLaVA-NeXT-7B first answers from one low-resolution view of the image (577 visual tokens). If it is
 confident enough for the question's type, that answer is returned; otherwise it continues at full resolution
@@ -71,13 +73,13 @@ Every step writes to `results/`:
 | `exp/exp_rounds_extra.py`, `exp/exp_reducers_cal.py` | The 1,000 CAL/TEST rounds; VisionZip on round-0 CAL |
 | `exp/exp_paired_*.py`, `exp/exp_signals.py` | The DEV paired runs and the TextVQA confidence signals |
 | `exp/exp_pooled.py`, `exp/timing_tools.py`, `exp/sugarcrepe_inputs.py` | Token reducers; cache and GPU-exclusivity helpers; SugarCrepe inputs |
-| `exp/exp_human_eval.py` | Instruments of the two-annotator check of changed TextVQA answers (Appendix E) |
+| `exp/exp_human_eval.py` | Instruments of the two-annotator check of changed TextVQA answers (Appendix F) |
 | `data_provider/` | Downloads and frozen manifests (splits by image, 40/30/30) |
 | `configs/final.yaml` | Documentation of the constants the code uses (the code is the source of truth) |
 | `paper_results.ipynb` | Every data table and figure of the report |
 
 `exp/exp_pooled.py` ports VisionZip from its official implementation (Apache-2.0). Datasets keep their own
-licenses (data table in Appendix D of the report).
+licenses (data table in Appendix C of the report).
 
 ## Dataset images and model weights
 
