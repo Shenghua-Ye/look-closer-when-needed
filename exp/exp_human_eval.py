@@ -87,6 +87,7 @@ def analyze():
     res = dict(n=len(items), kappa=float(kappa), raw_agreement=float(np.mean([x == y for x, y in zip(a, b)])),
                A={l: a.count(l) for l in LABELS}, B={l: b.count(l) for l in LABELS},
                agreed={l: agree.count(l) for l in LABELS},
+               material_rate=float(agree.count("different") / max(1, len(items))),  # share of all labelled items both call different
                material_rate_agreed=float(agree.count("different") / max(1, len(agree))))
     key = {k["item"]: k for k in json.loads((OUT / "key.json").read_text())}
     for who in ("A", "B"):
@@ -95,6 +96,12 @@ def analyze():
             ch = sum(1 for i in items if lab[who][i]["better"].strip().upper() in ("X", "Y") and key[i][lab[who][i]["better"].strip().upper()] == "cheap")
             fu = sum(1 for i in items if lab[who][i]["better"].strip().upper() in ("X", "Y") and key[i][lab[who][i]["better"].strip().upper()] == "full")
             res[f"better_{who}"] = dict(cheap=ch, full=fu, both=bet.count("BOTH"), neither=bet.count("NEITHER"))
+    # labels changed after the AI suggestion was shown (page columns label_after; the analysis above uses the labels
+    # given before the suggestion)
+    after = {who: {i: lab[who][i].get("label_after", "").strip().lower() for i in items} for who in ("A", "B")}
+    if any(v for d in after.values() for v in d.values()):
+        res["changed_after_suggestion"] = {who: sum(1 for i in items if after[who][i] and after[who][i] != lab[who][i]["label"].strip().lower())
+                                           for who in ("A", "B")}
     (OUT / "results.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 
