@@ -2,7 +2,8 @@
 
 Code, data preparation and results for the paper
 **[Look Closer When Needed: Risk-Controlled Visual Budgets for Vision-Language Models](Look_Closer_When_Needed.pdf)**
-(our CS707 final report; the PDF is in this repository).
+(our CS707 final report). The PDF and its LaTeX source
+([`Look_Closer_When_Needed_source.zip`](Look_Closer_When_Needed_source.zip)) are in this repository.
 
 A frozen LLaVA-NeXT-7B first answers from one low-resolution view of the image (577 visual tokens). If it is
 confident enough for the question's type, that answer is returned; otherwise it continues at full resolution
@@ -29,7 +30,7 @@ bash scripts/run.sh dev       # DEV paired runs, TextVQA confidence signals, the
 bash scripts/run.sh main      # SugarCrepe + TextVQA, in order: check, paired runs, thresholds, TEST metrics, timing, reducers
 bash scripts/run.sh pope      # POPE, in order: DEV runs, DEV report, rehearsal, lock, CAL/TEST runs, thresholds, TEST metrics, reducers, timing
 bash scripts/run.sh redraws   # all 1,000 calibration/test rounds, replayed from the paired runs (CPU), plus VisionZip on round-0 CAL
-bash scripts/run.sh assets    # every data table and figure of the report (paper_results.ipynb)
+bash scripts/run.sh assets    # the result tables and plots of the report (paper_results.ipynb)
 ```
 
 `bash scripts/run.sh all` runs `prepare` and all of the above in order.
@@ -38,9 +39,10 @@ Each step can also be run on its own (`bash scripts/run_final.sh <step>`; see `s
 cluster, `scripts/slurm/*.sbatch` submit the GPU steps; add your partition and account on the `sbatch` command line.
 
 Thresholds are always chosen from CAL alone and written before any TEST metric is computed; the evaluation steps
-refuse to run otherwise. [`paper_results.ipynb`](paper_results.ipynb) turns the outputs into the tables and figures of
-the report in a few seconds on a CPU; it is saved with the outputs of our run, so it can be read on GitHub without
-running it.
+refuse to run otherwise. [`paper_results.ipynb`](paper_results.ipynb) turns the outputs into the result tables and plots
+of the report in a few seconds on a CPU; it is saved with the outputs of our run, so it can be read on GitHub without
+running it. The tables in the paper were then edited by hand (row names, captions and layout), and the notebook
+still uses the table numbers of an earlier draft, so its numbering differs from the paper's.
 
 ## Outputs
 
@@ -76,7 +78,7 @@ Every step writes to `results/`:
 | `exp/exp_human_eval.py` | Instruments of the two-annotator check of changed TextVQA answers (Appendix F) |
 | `data_provider/` | Downloads and frozen manifests (splits by image, 40/30/30) |
 | `configs/final.yaml` | Documentation of the constants the code uses (the code is the source of truth) |
-| `paper_results.ipynb` | Every data table and figure of the report |
+| `paper_results.ipynb` | The result tables and plots of the report |
 
 `exp/exp_pooled.py` ports VisionZip from its official implementation (Apache-2.0). Datasets keep their own
 licenses (data table in Appendix C of the report).
